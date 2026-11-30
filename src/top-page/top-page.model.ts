@@ -1,4 +1,4 @@
-const enum TopLevelCategory {
+export const enum TopLevelCategory {
   Courses,
   Services,
   Books,
@@ -6,6 +6,7 @@ const enum TopLevelCategory {
 }
 
 export class TopPageModel {
+  _id: string;
   firstLevelCategory: TopLevelCategory;
   secondLevelCategory: string;
   title: string;
