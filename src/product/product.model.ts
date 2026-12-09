@@ -3,6 +3,14 @@ import { HydratedDocument } from "mongoose";
 
 export type ProductDocument = HydratedDocument<ProductModel>;
 
+class ProductCharacteristic {
+  @Prop()
+  name: string;
+
+  @Prop()
+  value: string;
+}
+
 @Schema()
 export class ProductModel {
   @Prop()
@@ -38,10 +46,8 @@ export class ProductModel {
   @Prop({ type: () => [String] })
   tags: string[];
 
-  @Prop()
-  characteristics: {
-    [key: string]: string;
-  };
+  @Prop({ type: () => [ProductCharacteristic], _id: false })
+  characteristics: ProductCharacteristic[];
 }
 
 export const ProductSchema = SchemaFactory.createForClass(ProductModel);
