@@ -32,11 +32,11 @@ export class ProductModel {
   @Prop()
   disadvantages: string;
 
-  @Prop()
+  @Prop({ type: () => [String] })
   categories: string[];
 
-  @Prop()
-  tags: string;
+  @Prop({ type: () => [String] })
+  tags: string[];
 
   @Prop()
   characteristics: {
