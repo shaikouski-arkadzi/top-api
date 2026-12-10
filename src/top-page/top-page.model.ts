@@ -18,6 +18,9 @@ export class TopPageModel {
   @Prop()
   secondLevelCategory: string;
 
+  @Prop({ unique: true })
+  alias: string;
+
   @Prop()
   title: string;
 
