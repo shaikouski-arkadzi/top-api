@@ -10,6 +10,20 @@ export const enum TopLevelCategory {
   Products,
 }
 
+class HhData {
+  @Prop()
+  count: number;
+
+  @Prop()
+  juniorSalary: number;
+
+  @Prop()
+  middleSalary: number;
+
+  @Prop()
+  seniorSalary: number;
+}
+
 @Schema()
 export class TopPageModel {
   @Prop()
@@ -28,12 +42,7 @@ export class TopPageModel {
   category: string;
 
   @Prop()
-  hh?: {
-    count: number;
-    juniorSalary: number;
-    middleSalary: number;
-    seniorSalary: number;
-  };
+  hh?: HhData;
 
   @Prop()
   advantages: {
