@@ -24,6 +24,14 @@ class HhData {
   seniorSalary: number;
 }
 
+class TopPageAdvantage {
+  @Prop()
+  title: string;
+
+  @Prop()
+  description: string;
+}
+
 @Schema()
 export class TopPageModel {
   @Prop()
@@ -45,10 +53,7 @@ export class TopPageModel {
   hh?: HhData;
 
   @Prop()
-  advantages: {
-    title: string;
-    description: string;
-  }[];
+  advantages: TopPageAdvantage[];
 
   @Prop()
   seoText: string;
