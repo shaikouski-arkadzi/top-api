@@ -49,10 +49,10 @@ export class TopPageModel {
   @Prop()
   category: string;
 
-  @Prop()
+  @Prop({ type: () => HhData })
   hh?: HhData;
 
-  @Prop()
+  @Prop({ type: () => [TopPageAdvantage] })
   advantages: TopPageAdvantage[];
 
   @Prop()
@@ -61,7 +61,7 @@ export class TopPageModel {
   @Prop()
   tagsTitle: string;
 
-  @Prop()
+  @Prop({ type: () => [String] })
   tags: string[];
 }
 
