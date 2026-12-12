@@ -3,7 +3,7 @@ import { HydratedDocument } from "mongoose";
 
 export type TopPageDocument = HydratedDocument<TopPageModel>;
 
-export const enum TopLevelCategory {
+export enum TopLevelCategory {
   Courses,
   Services,
   Books,
