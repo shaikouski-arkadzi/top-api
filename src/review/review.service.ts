@@ -10,4 +10,8 @@ export class ReviewService {
     @InjectModel(ReviewModel.name)
     private readonly reviewModel: Model<ReviewModel>,
   ) {}
+
+  async create(dto: CreateReviewDto): Promise<ReviewDocument> {
+    return this.reviewModel.create(dto);
+  }
 }
