@@ -1,0 +1,13 @@
+import { Injectable } from "@nestjs/common";
+import { Model } from "mongoose";
+import { InjectModel } from "@nestjs/mongoose";
+import { ReviewModel, type ReviewDocument } from "./review.model.js";
+import { CreateReviewDto } from "./dto/create-review.dto.js";
+
+@Injectable()
+export class ReviewService {
+  constructor(
+    @InjectModel(ReviewModel.name)
+    private readonly reviewModel: Model<ReviewModel>,
+  ) {}
+}
