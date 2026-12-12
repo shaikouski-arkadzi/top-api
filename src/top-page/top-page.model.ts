@@ -34,7 +34,7 @@ class TopPageAdvantage {
 
 @Schema()
 export class TopPageModel {
-  @Prop()
+  @Prop({ enum: TopLevelCategory })
   firstLevelCategory: TopLevelCategory;
 
   @Prop()
