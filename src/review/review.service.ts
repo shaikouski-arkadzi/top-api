@@ -14,4 +14,8 @@ export class ReviewService {
   async create(dto: CreateReviewDto): Promise<ReviewDocument> {
     return this.reviewModel.create(dto);
   }
+
+  async delete(id: string): Promise<ReviewDocument | null> {
+    return this.reviewModel.findByIdAndDelete(id).exec();
+  }
 }
