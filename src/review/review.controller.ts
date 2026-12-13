@@ -18,7 +18,7 @@ export class ReviewController {
 
   @Post("create")
   async create(@Body() dto: CreateReviewDto) {
-    this.reviewService.create(dto);
+    return this.reviewService.create(dto);
   }
 
   @Delete(":id")
@@ -30,5 +30,7 @@ export class ReviewController {
   }
 
   @Get("byProduct/:productId")
-  async getByProduct(@Param("id") productId: string) {}
+  async getByProduct(@Param("id") productId: string) {
+    return this.reviewService.findByProductId(productId);
+  }
 }
