@@ -7,7 +7,9 @@ export class ReviewController {
   constructor(private readonly reviewService: ReviewService) {}
 
   @Post("create")
-  async create(@Body() dto: CreateReviewDto) {}
+  async create(@Body() dto: CreateReviewDto) {
+    this.reviewService.create(dto);
+  }
 
   @Delete(":id")
   async delete(@Param("id") id: string) {}
