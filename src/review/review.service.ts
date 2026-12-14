@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { Model, Types } from "mongoose";
+import { Model, Types, type DeleteResult } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
 import { ReviewModel, type ReviewDocument } from "./review.model.js";
 import { CreateReviewDto } from "./dto/create-review.dto.js";
@@ -21,5 +21,9 @@ export class ReviewService {
 
   async findByProductId(productId: string): Promise<ReviewDocument[]> {
     return this.reviewModel.find({ productId: new Types.ObjectId(productId) }).exec();
+  }
+
+  async deleteByProductId(productId: string): Promise<DeleteResult> {
+    return this.reviewModel.deleteMany({ productId: new Types.ObjectId(productId) }).exec();
   }
 }
