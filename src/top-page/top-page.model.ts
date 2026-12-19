@@ -34,7 +34,10 @@ class TopPageAdvantage {
 
 @Schema()
 export class TopPageModel {
-  @Prop({ enum: TopLevelCategory })
+  @Prop({
+    type: Number,
+    enum: Object.values(TopLevelCategory).filter((value) => typeof value === "number"),
+  })
   firstLevelCategory: TopLevelCategory;
 
   @Prop()
