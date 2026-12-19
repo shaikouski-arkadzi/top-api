@@ -1,12 +1,20 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { getModelToken } from "@nestjs/mongoose";
 import { ReviewService } from "./review.service.js";
+import { ReviewModel } from "./review.model.js";
 
 describe("Review test", () => {
   let service: ReviewService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [ReviewService],
+      providers: [
+        ReviewService,
+        {
+          provide: getModelToken(ReviewModel.name),
+          useValue: {},
+        },
+      ],
     }).compile();
 
     service = module.get<ReviewService>(ReviewService);
