@@ -1,7 +1,7 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ReviewService } from './review.service.js';
+import { Test, TestingModule } from "@nestjs/testing";
+import { ReviewService } from "./review.service.js";
 
-describe('ReviewService', () => {
+describe("Review test", () => {
   let service: ReviewService;
 
   beforeEach(async () => {
@@ -12,7 +12,7 @@ describe('ReviewService', () => {
     service = module.get<ReviewService>(ReviewService);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(service).toBeDefined();
   });
 });
