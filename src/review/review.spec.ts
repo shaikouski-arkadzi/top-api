@@ -46,4 +46,8 @@ describe("Review test", () => {
         expect(createdId).toBeDefined();
       });
   });
+
+  it("/review/:id [DELETE]", async () => {
+    return request(app.getHttpServer()).delete(`/review/${createdId}`).expect(200);
+  });
 });
