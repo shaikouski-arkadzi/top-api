@@ -4,6 +4,7 @@ import { INestApplication } from "@nestjs/common";
 import { ReviewService } from "./review.service.js";
 import { createTestApp } from "../__test__/helpers/create-test-app.js";
 import { CreateReviewDto } from "./dto/create-review.dto.js";
+import { REVIEW_NOT_FOUND } from "./review.constants.js";
 
 const productId = new Types.ObjectId().toString();
 
@@ -57,7 +58,16 @@ describe("Review test", () => {
       });
   });
 
-  it("/review/:id [DELETE]", async () => {
+  it("/review/:id [DELETE] - success", async () => {
     return request(app.getHttpServer()).delete(`/review/${createdId}`).expect(200);
+  });
+
+  it("/review/:id [DELETE] - fail", async () => {
+    return request(app.getHttpServer())
+      .delete(`/review/${new Types.ObjectId().toString()}`)
+      .expect(404, {
+        statusCode: 404,
+        message: REVIEW_NOT_FOUND,
+      });
   });
 });
