@@ -27,6 +27,10 @@ describe("Review test", () => {
     reviewService = app.get(ReviewService);
   });
 
+  afterAll(async () => {
+    await app?.close();
+  });
+
   it("should be defined", () => {
     expect(reviewService).toBeDefined();
   });
