@@ -47,6 +47,16 @@ describe("Review test", () => {
       });
   });
 
+  it("/review/byProduct/:productId [GET]", async () => {
+    return request(app.getHttpServer())
+      .get(`/review/byProduct/${productId}`)
+      .expect(200)
+      .then((res: request.Response) => {
+        const body = res.body;
+        expect(body.length).toBe(1);
+      });
+  });
+
   it("/review/:id [DELETE]", async () => {
     return request(app.getHttpServer()).delete(`/review/${createdId}`).expect(200);
   });
