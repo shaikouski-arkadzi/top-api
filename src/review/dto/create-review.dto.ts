@@ -1,3 +1,4 @@
+import { Type } from "class-transformer";
 import { IsDate, IsNumber, IsString, Max, Min } from "class-validator";
 
 export class CreateReviewDto {
@@ -15,6 +16,7 @@ export class CreateReviewDto {
   @IsNumber()
   rating: number;
 
+  @Type(() => Date)
   @IsDate()
   createdAt: Date;
 
