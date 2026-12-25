@@ -36,7 +36,7 @@ describe("Review test", () => {
     expect(reviewService).toBeDefined();
   });
 
-  it("/review/create [POST]", async () => {
+  it("/review/create [POST] - success", async () => {
     return request(app.getHttpServer())
       .post("/review/create")
       .send(testDto)
@@ -45,6 +45,20 @@ describe("Review test", () => {
         const body = res.body;
         createdId = body._id;
         expect(createdId).toBeDefined();
+      });
+  });
+
+  it("/review/create [POST] - fail", async () => {
+    return request(app.getHttpServer())
+      .post("/review/create")
+      .send({
+        ...testDto,
+        rating: 0,
+      })
+      .expect(400)
+      .then((res: request.Response) => {
+        const body = res.body;
+        console.log(body);
       });
   });
 
